@@ -1,0 +1,27 @@
+# Generate: flutter build apk --debug && dart run jnigen --config jnigen.yaml
+# (the build compiles the Kotlin bridge that class_path points at). Never edit the output.
+android_sdk_config:
+  versions: ["36"]
+class_path:
+  - build/app/tmp/kotlin-classes/debug
+output:
+  dart:
+    path: lib/data/services/generated/android.g.dart
+    structure: single_file
+classes:
+  - com.example.doorman.DoormanBridge
+  - com.example.doorman.NotificationSink
+  - android.service.notification.StatusBarNotification
+  - android.service.notification.NotificationListenerService
+  - android.app.Notification
+  - android.app.NotificationManager
+  - android.os.Bundle
+  - android.os.PowerManager
+  - android.content.Context
+  - android.content.Intent
+  - android.content.ComponentName
+  - android.content.pm.PackageManager
+  - android.content.pm.ApplicationInfo
+  - android.content.pm.PackageItemInfo
+  - android.net.Uri
+  - android.provider.Settings

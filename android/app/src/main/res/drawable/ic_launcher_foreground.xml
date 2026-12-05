@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Doorman: a teal door in its frame, with an amber "pending notification" dot.
+     108dp adaptive-icon canvas; everything sits inside the 66dp safe circle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Door frame -->
+    <path
+        android:fillColor="#252A34"
+        android:pathData="M36,80 L36,46 A18,18 0 0 1 72,46 L72,80 Z" />
+    <!-- Door -->
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M41,80 L41,47 A13,13 0 0 1 67,47 L67,80 Z" />
+    <!-- Knob -->
+    <path
+        android:fillColor="#12141A"
+        android:pathData="M59,63 a2.6,2.6 0 1 0 5.2,0 a2.6,2.6 0 1 0 -5.2,0 Z" />
+    <!-- Threshold -->
+    <path
+        android:strokeColor="#5EEAD4"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M37,80 L71,80" />
+    <!-- Notification dot -->
+    <path
+        android:fillColor="#FBBF4C"
+        android:strokeColor="#12141A"
+        android:strokeWidth="3"
+        android:pathData="M63,35 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z" />
+</vector>

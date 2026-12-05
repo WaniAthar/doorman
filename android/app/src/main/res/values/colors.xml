@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches AppTheme.dark surface in lib/ui/core/theme/app_theme.dart -->
+    <color name="doorman_navy">#12141A</color>
+</resources>
