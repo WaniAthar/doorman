@@ -1,4 +1,6 @@
-# Doorman
+<p align="center"><img src="docs/icon.svg" width="96" alt="Doorman icon"></p>
+
+<h1 align="center">Doorman</h1>
 
 A personal Android app that decides which notifications deserve your attention.
 
@@ -18,15 +20,31 @@ It learns your taste from a short swipe calibration. You swipe through 16 sample
 
 ## How it works
 
+```mermaid
+flowchart TD
+    N([Notification posted]) --> A{App selected?}
+    A -- no --> X[Ignored]
+    A -- yes --> S{Finance, OTP or<br/>blocklisted?}
+    S -- yes --> X
+    S -- no --> R{Rule applies?<br/>stance, call/message,<br/>quiet hours}
+    R -- yes --> V
+    R -- no --> M[Decision model<br/>persona + past answers]
+    M --> C{Confidence ≥ 0.6?}
+    C -- no --> D
+    C -- yes --> V{Verdict}
+    V --> P[Show now<br/>stays in panel]
+    V --> D[Digest<br/>removed, saved for later]
+    V --> Q[Dismiss<br/>removed, logged]
+
+    classDef show fill:#5EEAD4,color:#12141A,stroke:#5EEAD4
+    classDef digest fill:#FBBF4C,color:#12141A,stroke:#FBBF4C
+    classDef dismiss fill:#FF7A6B,color:#12141A,stroke:#FF7A6B
+    class P show
+    class D digest
+    class Q dismiss
 ```
-NotificationListenerService (Kotlin, thin)
-  -> jnigen bridge -> headless Flutter engine
-     1. selected apps only
-     2. blocklist and sensitive patterns (no network)
-     3. per-app stance, always-show categories, quiet hours
-     4. decision model (OpenRouter), falling back to digest on low confidence
-     5. log to SQLite, then remove Digest and Dismiss from the panel
-```
+
+Everything up to the model runs on the phone with no network call. Under the hood, a thin Kotlin `NotificationListenerService` hands each notification to a headless Flutter engine through jnigen bindings, and every decision is logged to SQLite before anything is removed.
 
 Per-app stances:
 
