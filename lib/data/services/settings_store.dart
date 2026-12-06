@@ -12,6 +12,7 @@ class SettingsStore {
   static const _quietStart = 'quiet_start';
   static const _quietEnd = 'quiet_end';
   static const _followSystem = 'follow_system_theme';
+  static const _removeFromTray = 'remove_from_tray';
 
   Future<AppSettings> load() async {
     final p = await SharedPreferences.getInstance();
@@ -29,6 +30,7 @@ class SettingsStore {
           ? null
           : QuietHours(start: start, end: end),
       followSystemTheme: p.getBool(_followSystem) ?? false,
+      removeFromTray: p.getBool(_removeFromTray) ?? true,
     );
   }
 
@@ -47,5 +49,6 @@ class SettingsStore {
       await p.remove(_quietEnd);
     }
     await p.setBool(_followSystem, s.followSystemTheme);
+    await p.setBool(_removeFromTray, s.removeFromTray);
   }
 }

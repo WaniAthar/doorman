@@ -65,4 +65,12 @@ void main() {
       expect(q.contains(at(21, 59)), isFalse);
     });
   });
+
+  test('only digest and dismiss leave the tray, and only when enabled', () {
+    expect(removesFromTray(Verdict.digest, enabled: true), isTrue);
+    expect(removesFromTray(Verdict.dismiss, enabled: true), isTrue);
+    expect(removesFromTray(Verdict.showNow, enabled: true), isFalse);
+    expect(removesFromTray(Verdict.observed, enabled: true), isFalse);
+    expect(removesFromTray(Verdict.dismiss, enabled: false), isFalse);
+  });
 }

@@ -24,6 +24,7 @@ class HomeViewModel extends ChangeNotifier {
   ServiceHealth? health;
   Map<Verdict, int> counts = const {};
   int selectedApps = 0;
+  bool removing = true;
 
   int get received => counts.values.fold(0, (a, b) => a + b);
   int count(Verdict v) => counts[v] ?? 0;
@@ -36,7 +37,9 @@ class HomeViewModel extends ChangeNotifier {
   Future<void> load() async {
     health = await _repo.health();
     counts = await _repo.todayCounts();
-    selectedApps = (await _settings.load()).stances.length;
+    final settings = await _settings.load();
+    selectedApps = settings.stances.length;
+    removing = settings.removeFromTray;
     notifyListeners();
   }
 

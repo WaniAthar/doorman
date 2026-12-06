@@ -93,6 +93,9 @@ class SettingsViewModel extends ChangeNotifier {
     ),
   );
 
+  Future<void> setRemoveFromTray(bool on) =>
+      _update(settings.copyWith(removeFromTray: on));
+
   Future<void> setFollowSystemTheme(bool on) =>
       _update(settings.copyWith(followSystemTheme: on));
 }

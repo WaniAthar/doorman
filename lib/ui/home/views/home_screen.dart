@@ -100,7 +100,9 @@ class HomeScreen extends StatelessWidget {
           else
             _InfoCard(
               title: 'Watching ${vm.selectedApps} apps',
-              body: 'Verdicts are logged only. Nothing is removed from your tray yet.',
+              body: vm.removing
+                  ? 'Held-back notifications leave your panel and wait in Digest.'
+                  : 'Verdicts are logged only. Removal is off in Settings.',
             ),
         ],
       ),

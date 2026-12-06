@@ -31,6 +31,7 @@ class AppSettings {
     this.blockedAdditions = const {},
     this.quietHours,
     this.followSystemTheme = false,
+    this.removeFromTray = true,
   });
 
   /// Package name -> stance. The keys are the selected apps.
@@ -41,15 +42,20 @@ class AppSettings {
   final QuietHours? quietHours;
   final bool followSystemTheme;
 
+  /// Remove digest/dismiss verdicts from the notification shade.
+  final bool removeFromTray;
+
   AppSettings copyWith({
     Map<String, Stance>? stances,
     Set<String>? blockedAdditions,
     QuietHours? Function()? quietHours,
     bool? followSystemTheme,
+    bool? removeFromTray,
   }) => AppSettings(
     stances: stances ?? this.stances,
     blockedAdditions: blockedAdditions ?? this.blockedAdditions,
     quietHours: quietHours == null ? this.quietHours : quietHours(),
     followSystemTheme: followSystemTheme ?? this.followSystemTheme,
+    removeFromTray: removeFromTray ?? this.removeFromTray,
   );
 }

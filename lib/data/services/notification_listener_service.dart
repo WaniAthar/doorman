@@ -76,6 +76,14 @@ class NotificationListenerService {
     }
   });
 
+  /// Removes a notification from the shade. False if the listener isn't bound.
+  bool remove(String key) {
+    final service = android.DoormanBridge.service;
+    if (service == null) return false;
+    service.cancelNotification(key.toJString());
+    return true;
+  }
+
   /// Apps with a launcher entry (what a person thinks of as "their apps"), by label.
   List<InstalledApp> installedApps() {
     final pm = _ctx.packageManager!;

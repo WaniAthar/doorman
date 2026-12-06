@@ -207,6 +207,74 @@ extension DoormanBridge$Companion$$Methods on DoormanBridge$Companion {
     ).check();
   }
 
+  static final _id_get$service = DoormanBridge$Companion._class
+      .instanceMethodId(
+        r'getService',
+        r'()Landroid/service/notification/NotificationListenerService;',
+      );
+
+  static final _get$service =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final android.service.notification.NotificationListenerService getService()`
+  /// The returned object must be released after use, by calling the [release] method.
+  NotificationListenerService? get service {
+    final _$$selfRef = reference;
+    return _get$service(
+      _$$selfRef.nonNullPointer,
+      _id_get$service.pointer,
+    ).object<NotificationListenerService?>();
+  }
+
+  static final _id_set$service = DoormanBridge$Companion._class
+      .instanceMethodId(
+        r'setService',
+        r'(Landroid/service/notification/NotificationListenerService;)V',
+      );
+
+  static final _set$service =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public final void setService(android.service.notification.NotificationListenerService notificationListenerService)`
+  set service(NotificationListenerService? notificationListenerService) {
+    final _$$selfRef = reference;
+    final _$notificationListenerService =
+        notificationListenerService?.reference ?? jni$_.jNullReference;
+    _set$service(
+      _$$selfRef.nonNullPointer,
+      _id_set$service.pointer,
+      _$notificationListenerService.pointer,
+    ).check();
+  }
+
   static final _id_set$sink = DoormanBridge$Companion._class.instanceMethodId(
     r'setSink',
     r'(Lcom/example/doorman/NotificationSink;)V',
@@ -456,6 +524,72 @@ extension type DoormanBridge._(jni$_.JObject _$this) implements jni$_.JObject {
       _$$classRef.pointer,
       _id_set$connected.pointer,
       z ? 1 : 0,
+    ).check();
+  }
+
+  static final _id_get$service = _class.staticMethodId(
+    r'getService',
+    r'()Landroid/service/notification/NotificationListenerService;',
+  );
+
+  static final _get$service =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public final android.service.notification.NotificationListenerService getService()`
+  /// The returned object must be released after use, by calling the [release] method.
+  static NotificationListenerService? get service {
+    final _$$classRef = _class.reference;
+    return _get$service(
+      _$$classRef.pointer,
+      _id_get$service.pointer,
+    ).object<NotificationListenerService?>();
+  }
+
+  static final _id_set$service = _class.staticMethodId(
+    r'setService',
+    r'(Landroid/service/notification/NotificationListenerService;)V',
+  );
+
+  static final _set$service =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public final void setService(android.service.notification.NotificationListenerService notificationListenerService)`
+  static set service(NotificationListenerService? notificationListenerService) {
+    final _$$classRef = _class.reference;
+    final _$notificationListenerService =
+        notificationListenerService?.reference ?? jni$_.jNullReference;
+    _set$service(
+      _$$classRef.pointer,
+      _id_set$service.pointer,
+      _$notificationListenerService.pointer,
     ).check();
   }
 

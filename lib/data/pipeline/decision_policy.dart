@@ -41,6 +41,11 @@ Verdict? ruleVerdict(
   Stance.filter => null,
 };
 
+/// Digest and dismiss leave the shade; the in-app log keeps them, so nothing
+/// is lost. `observed` (no model configured) and show_now are left alone.
+bool removesFromTray(Verdict v, {required bool enabled}) =>
+    enabled && (v == Verdict.digest || v == Verdict.dismiss);
+
 /// Model answer -> verdict. Refusal, failure, unknown choice or low confidence
 /// all fall back to digest; dismiss only ever comes from a confident answer.
 Verdict verdictFor(ModelAnswer? a, {double threshold = confidenceThreshold}) {

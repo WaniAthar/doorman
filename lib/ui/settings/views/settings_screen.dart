@@ -74,6 +74,19 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
         ),
+        const _Header('Filtering'),
+        Card(
+          child: SwitchListTile(
+            secondary: const Icon(Icons.notifications_off_outlined),
+            title: const Text('Remove from notification panel'),
+            subtitle: const Text(
+              'Digested and dismissed notifications leave the panel. '
+              'They stay in Digest.',
+            ),
+            value: s.removeFromTray,
+            onChanged: vm.setRemoveFromTray,
+          ),
+        ),
         const _Header('Your taste'),
         Card(
           child: Column(

@@ -12,11 +12,13 @@ class DoormanListenerService : NotificationListenerService() {
     override fun onListenerConnected() {
         DoormanBridge.context = applicationContext
         DoormanBridge.connected = true
+        DoormanBridge.service = this
         startEngine()
     }
 
     override fun onListenerDisconnected() {
         DoormanBridge.connected = false
+        DoormanBridge.service = null
         requestRebind(ComponentName(this, DoormanListenerService::class.java))
     }
 
@@ -24,6 +26,7 @@ class DoormanListenerService : NotificationListenerService() {
 
     override fun onDestroy() {
         DoormanBridge.connected = false
+        DoormanBridge.service = null
         DoormanBridge.setSink(null)
         engine?.destroy()
         engine = null

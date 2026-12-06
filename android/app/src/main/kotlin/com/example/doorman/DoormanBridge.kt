@@ -1,6 +1,7 @@
 package com.example.doorman
 
 import android.content.Context
+import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 
 /** Implemented in Dart (jnigen interface implementation) by the headless pipeline isolate. */
@@ -20,6 +21,11 @@ class DoormanBridge {
         @JvmStatic
         @Volatile
         var connected: Boolean = false
+
+        /** The bound listener, so Dart can call cancelNotification on it. Null when unbound. */
+        @JvmStatic
+        @Volatile
+        var service: NotificationListenerService? = null
 
         private var sink: NotificationSink? = null
         private val pending = ArrayDeque<StatusBarNotification>()

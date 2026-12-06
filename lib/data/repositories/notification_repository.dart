@@ -40,7 +40,7 @@ class NotificationRepository {
   /// Pipeline, in spec order: selected apps only; sensitive dropped before any
   /// network call; stance, always-show and quiet-hours rules; then the model.
   /// Settings are re-read per notification so changes apply immediately.
-  /// Verdicts are logged only: nothing is removed from the tray yet.
+  /// Digest and dismiss are removed from the shade unless turned off in Settings.
   Future<void> process(NotificationEvent e) async {
     final settings = await _settings.load();
     final stance = settings.stances[e.packageName];
@@ -54,9 +54,15 @@ class NotificationRepository {
     }
     final quiet = settings.quietHours?.contains(e.postedAt) ?? false;
     final rule = ruleVerdict(e, stance, quiet: quiet);
-    await _db.insertDecision(
-      rule != null ? Decision(event: e, verdict: rule) : await _ask(e),
-    );
+    final decision = rule != null
+        ? Decision(event: e, verdict: rule)
+        : await _ask(e);
+    // Log first, then remove: if removal fails the notification is still on
+    // screen, and if logging fails it is never removed. Nothing is lost.
+    await _db.insertDecision(decision);
+    if (removesFromTray(decision.verdict, enabled: settings.removeFromTray)) {
+      _listener.remove(e.key);
+    }
   }
 
   Future<Decision> _ask(NotificationEvent e) async {
