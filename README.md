@@ -4,6 +4,10 @@
 
 A personal Android app that decides which notifications deserve your attention.
 
+<p align="center">
+  <img src="docs/demo.gif" width="260" alt="Swipe calibration, persona and home screen">
+</p>
+
 Doorman reads notifications from the apps you pick and sorts each one into one of three buckets:
 
 - **Show now**: worth interrupting you. It stays in the notification panel.
@@ -11,6 +15,20 @@ Doorman reads notifications from the apps you pick and sorts each one into one o
 - **Dismiss**: noise. It's removed and logged.
 
 It learns your taste from a short swipe calibration. You swipe through 16 sample notifications, a language model turns your answers into a short, editable persona, and a decision model uses that persona to judge each new notification.
+
+## Screens
+
+Screenshots from a real phone, after a day of use.
+
+| Home | Digest | Digest |
+| :---: | :---: | :---: |
+| <img src="docs/home.jpg" width="230"> | <img src="docs/digest.jpg" width="230"> | <img src="docs/digest-more.jpg" width="230"> |
+| Today's counts and listener health | Zepto promos dismissed, with the model's confidence | Flight and shopping offers dismissed |
+
+| Persona | Choose apps |
+| :---: | :---: |
+| <img src="docs/persona.jpg" width="230"> | <img src="docs/apps.jpg" width="230"> |
+| Rules written from the 16 swipes, editable | Per-app stance: Filter, Digest all, Never touch or Off |
 
 ## What it never does
 
