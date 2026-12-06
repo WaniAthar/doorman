@@ -34,6 +34,68 @@ Per-app stances:
 - **Digest all**: everything from the app goes to the digest.
 - **Never touch**: Doorman leaves the app alone.
 
+## How a notification gets judged
+
+Steps 1 to 3 are plain rules that run on the phone. Only a notification that gets through them is sent to a model.
+
+### 1. Calibration builds a persona
+
+During onboarding you swipe 16 sample notifications. They come in contrasting pairs, such as a food delivery offer versus "your order is on the way", or a like versus a direct message. Each swipe gets one of three answers:
+
+| Swipe | Meaning | Rule word |
+| --- | --- | --- |
+| Right | worth a ping | Ping |
+| Left | not worth it | Hold |
+| Up | never show this kind | Never |
+
+The persona model (`stealth/tinsel-alpha`) turns those answers into 4 to 7 short rules, under 150 words. The prompt makes it describe kinds of notifications, never app names, so the rules carry over to apps you didn't swipe on. It may only write rules that follow from your answers. For example:
+
+```
+- Ping things already underway that need you now: a ride arriving, a meeting starting, a delivery at the door.
+- Hold routine promotions and small discounts.
+- Never show engagement bait like likes and profile views.
+```
+
+You can edit the persona or regenerate it. Every save creates a new version, and each decision records which version it used.
+
+### 2. Each notification becomes a question
+
+For a notification that needs judging, Doorman builds a short text with three parts:
+
+```
+Preferences:
+<your persona>
+
+Past answers:
+- App: "text" -> Ping | Hold | Never      (up to 5)
+
+Notification:
+App, Title, Body, Category, Time of day
+```
+
+The past answers are your own swipes most like this notification. Doorman scores each one: +10 if it's from the same app, plus points for each word of four or more letters it shares with this notification. It keeps the top five that score above zero.
+
+### 3. The decision model picks a rule
+
+The text goes to the OpenRouter Decisions API with one question and three fixed choices. The choices are worded with the same Ping / Hold / Never words as the persona, so the model matches rules instead of guessing.
+
+> Which of this person's rules does this notification fall under?
+
+| Choice | Criteria given to the model | Doorman does |
+| --- | --- | --- |
+| `show_now` | Matches a Ping rule, or is clearly urgent and personal | leaves it in the panel |
+| `digest` | Matches a Hold rule, or is unclear | removes it and adds it to Digest |
+| `dismiss` | Matches a Never rule | removes it and logs it |
+
+The default model is `antdigital/lingdt-decision-fast-1.0:free`, a small model trained for this kind of choice. It returns the chosen option, a probability for each option and a confidence score, usually within 1 to 2 seconds.
+
+### 4. Doorman applies the verdict
+
+- **The result counts only if** the confidence is at least **0.6** and the answer is one of the three choices.
+- **Low confidence, a refusal, a timeout or no API key** all mean **digest**. Doorman never dismisses a notification because of an error.
+- **Every decision is saved before anything is removed**, with the verdict, confidence, probabilities and persona version. If saving fails, the notification stays in the panel. If removal fails, it's still logged. Either way, nothing is lost silently.
+- **Only the package name goes to the debug log.** Notification text never does.
+
 ## Setup
 
 1. Copy `.env.example` to `.env` and add your [OpenRouter](https://openrouter.ai) API key. `.env` is gitignored.
